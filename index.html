@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flair Airlines — Social Media Strategy</title>
+<meta name="description" content="A Content Framework for Human-First Storytelling. Prepared by Nora Nathoo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Karla:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --flair-green: #66ED8E;
+    --flair-green-light: rgba(102, 237, 142, 0.15);
+    --flair-green-border: rgba(102, 237, 142, 0.3);
+    --flair-purple: #6500C0;
+    --ink: #0D0D0D;
+    --cream: #F7F7F7;
+    --warm-white: #FFFFFF;
+    --muted: #666666;
+    --border: #E2E2E2;
+    --font-display: 'Nunito', sans-serif;
+    --font-body: 'Karla', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    border-bottom: 2px solid var(--flair-green);
+  }
+
+  .nav-logo-img {
+    height: 22px;
+    width: auto;
+    filter: invert(1);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-right: 4px;
+  }
+
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav-link:hover { background: var(--flair-green-light); color: var(--flair-green); }
+
+  /* ——— HERO ——— */
+  .hero {
+    background: var(--ink);
+    padding: 72px 24px 56px;
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    z-index: 0;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-mobile { display: block; }
+  .hero-desktop { display: none; }
+
+  @media (min-width: 640px) {
+    .hero-mobile { display: none; }
+    .hero-desktop { display: block; }
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      #0D0D0D 0%,
+      rgba(13, 13, 13, 0.6) 25%,
+      rgba(13, 13, 13, 0) 50%
+    );
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--flair-green);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(36px, 8vw, 64px);
+    color: var(--cream);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 20px;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .hero-note {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--flair-green-light);
+    border: 1px solid var(--flair-green-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--flair-green);
+    letter-spacing: 0.03em;
+  }
+
+  /* ——— SECTIONS ——— */
+  section {
+    padding: 56px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--flair-green);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(24px, 5vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: clamp(17px, 1.2vw, 20px);
+    color: #2A2A2A;
+    line-height: 1.75;
+    max-width: 100%;
+  }
+
+  .section-body p + p { margin-top: 1.1em; }
+
+  /* ——— POSITIONING BOX (dark callout) ——— */
+  .callout-box {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 28px 24px;
+    margin-top: 28px;
+  }
+
+  .callout-box .callout-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--flair-green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .callout-quote {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(17px, 3.5vw, 24px);
+    color: var(--cream);
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  /* ——— PILLAR CARDS ——— */
+  .pillars-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  @media (min-width: 640px) {
+    .pillars-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .pillar-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+
+  .pillar-card:hover { border-color: var(--flair-green); }
+
+  .pillar-num {
+    width: 48px;
+    height: 48px;
+    background: var(--flair-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .pillar-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .pillar-desc {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pillar-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  .pillar-tag.green {
+    background: rgba(102, 237, 142, 0.15);
+    color: #1a7a3a;
+  }
+
+  .pillar-tag.coral {
+    background: rgba(255, 111, 97, 0.12);
+    color: #c44535;
+  }
+
+  .pillar-tag.sky {
+    background: rgba(80, 170, 255, 0.12);
+    color: #2b6cb0;
+  }
+
+  .pillar-tag.gold {
+    background: rgba(245, 185, 60, 0.15);
+    color: #92610a;
+  }
+
+  /* ——— BILINGUAL CARDS ——— */
+  .bilingual-cards {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  @media (min-width: 640px) {
+    .bilingual-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  .lang-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    background: var(--warm-white);
+    transition: border-color 0.2s;
+  }
+
+  .lang-card:hover { border-color: var(--flair-green); }
+
+  .lang-card-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--flair-green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .lang-card p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  .lang-card p + p { margin-top: 0.9em; }
+  .lang-card--fr p { font-style: italic; }
+
+  /* ——— LANG SECTIONS (no box) ——— */
+  .lang-section-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--flair-green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .lang-section-body {
+    font-size: clamp(17px, 1.2vw, 20px);
+    color: #2A2A2A;
+    line-height: 1.75;
+  }
+
+  .lang-section-vignette {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(18px, 1.4vw, 22px);
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .lang-section-closer {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(15px, 1.1vw, 17px);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .inline-note {
+    margin-top: 24px;
+    background: var(--flair-green-light);
+    border: 1px solid var(--flair-green-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #2A2A2A;
+    line-height: 1.6;
+  }
+
+  .inline-note strong { color: var(--ink); }
+
+  /* ——— METHOD CARDS ——— */
+  .methods-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .method-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    transition: border-color 0.2s;
+  }
+
+  @media (min-width: 640px) {
+    .method-card {
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: baseline;
+    }
+  }
+
+  .method-card:hover { border-color: var(--flair-green); }
+
+  /* ——— VIRAL MOMENT CARDS ——— */
+  .viral-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+    transition: border-color 0.2s;
+  }
+
+  @media (min-width: 640px) {
+    .viral-card {
+      grid-template-columns: 160px 1fr;
+    }
+  }
+
+  .viral-card:hover { border-color: var(--flair-green); }
+
+  .viral-card-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+
+  @media (min-width: 640px) {
+    .viral-card-img {
+      height: 100%;
+      min-height: 140px;
+    }
+  }
+
+  .viral-card-body {
+    padding: 20px 24px;
+  }
+
+  .viral-card-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .viral-card-desc {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+  }
+
+  .method-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .method-desc {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+  }
+
+  /* ——— WORKFLOW ——— */
+  .highlight {
+    background: var(--flair-green-light);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  /* ——— PILLAR ACCORDION ——— */
+  .pillar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    background: var(--flair-green-light);
+    border: 1px solid var(--flair-green-border);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .pillar-toggle:hover {
+    background: var(--flair-green);
+    border-color: var(--flair-green);
+  }
+
+  .pillar-toggle .arrow {
+    transition: transform 0.3s ease;
+    font-size: 10px;
+  }
+
+  .pillar-toggle.open .arrow {
+    transform: rotate(180deg);
+  }
+
+  .pillar-themes {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin 0.3s ease;
+    margin-top: 0;
+  }
+
+  .pillar-themes.open {
+    margin-top: 14px;
+  }
+
+  .pillar-themes ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .pillar-themes li {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+    padding: 8px 12px;
+    background: var(--cream);
+    border-radius: 6px;
+  }
+
+  /* ——— IMAGE BREAK ——— */
+  .image-break {
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    max-height: 360px;
+  }
+
+  .image-break img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    max-height: 360px;
+  }
+
+  .image-break img.crop-top {
+    object-position: top;
+  }
+
+  /* ——— FOOTER ——— */
+  footer {
+    background: var(--ink);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    display: block;
+    border: 2px solid var(--flair-green);
+  }
+
+  .footer-credit {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-year {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    margin-top: 8px;
+  }
+
+  /* ——— SCROLL TOP ——— */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--flair-green);
+    border: 1px solid rgba(102, 237, 142, 0.3);
+    font-size: 18px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 50;
+  }
+
+  .scroll-top.visible { display: flex; }
+  .scroll-top:hover { transform: translateY(-2px); }
+
+  /* ——— REVEAL ANIMATIONS ——— */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ——— RESPONSIVE ——— */
+  @media (min-width: 768px) {
+    nav { padding: 0 40px; }
+    .hero { padding: 80px 40px 64px; }
+    section { padding: 64px 40px; }
+    footer { padding: 56px 40px; }
+  }
+
+  @media (min-width: 1024px) {
+    nav { padding: 0 60px; }
+    .hero { padding: 96px 60px 72px; }
+    section { padding: 72px 60px; }
+    footer { padding: 64px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#"><img src="images/flair-logo.png" alt="Flair Airlines" class="nav-logo-img"></a>
+  <div class="nav-links">
+    <a href="#moment" class="nav-link">01 Moment</a>
+    <a href="#philosophy" class="nav-link">02 Philosophy</a>
+    <a href="#pillars" class="nav-link">03 Pillars</a>
+    <a href="#bilingual" class="nav-link">04 Bilingual</a>
+    <a href="#production" class="nav-link">05 Production</a>
+    <a href="#workflow" class="nav-link">06 Viral Moments</a>
+    <a href="#how-i-work" class="nav-link">07 How I Work</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <img src="images/first-flight.png" alt="A father walking through the airport with his daughter for her first flight" class="hero-desktop">
+    <img src="images/first-flight-mobile.png" alt="A father walking through the airport with his daughter for her first flight" class="hero-mobile">
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-reveal>Content Strategy Document</div>
+    <div class="hero-title" data-reveal style="transition-delay: 80ms">Social Media<br>Strategy</div>
+    <p class="hero-sub" data-reveal style="transition-delay: 160ms">Big brand energy. Zero fluff. A content framework built around the real reasons people fly &mdash; social-first, bilingual, and human at the core.</p>
+    <div class="hero-note" data-reveal style="transition-delay: 240ms">Prepared by Nora Nathoo &mdash; Flair Airlines</div>
+  </div>
+</div>
+
+<!-- 01 — THE MOMENT -->
+<section id="moment">
+  <div class="section-label" data-reveal>01 &mdash; The Moment</div>
+  <div class="section-title" data-reveal>The Moment</div>
+  <div class="section-body" data-reveal>
+    <p>Flair's social is at a natural inflection point. The audience is there, the network is growing, and the brand has a genuine story to tell. This is a framework for making the content match that moment.</p>
+    <p>Most airline social falls into the same traps. The wing shot. The destination reel. The chaos-for-clicks. None of it connects because none of it is about the person. Real moments do. The reunion at the gate, the first family vacation, the trip someone saved up for.</p>
+  </div>
+  <div class="callout-box" data-reveal>
+    <div class="callout-label">Core Insight</div>
+    <div class="callout-quote">Emotional resonance is what actually drives sales. This is a framework for capturing those moments &mdash; social-first, bilingual, and built around the real reasons people fly.</div>
+  </div>
+</section>
+
+<!-- IMAGE BREAK -->
+<div class="image-break" data-reveal>
+  <img src="images/future-pilot.png" alt="A young girl drawing on a plane while looking out the window at clouds — for the future pilot">
+</div>
+
+<!-- 02 — CONTENT PHILOSOPHY -->
+<section id="philosophy">
+  <div class="section-label" data-reveal>02 &mdash; Content Philosophy</div>
+  <div class="section-title" data-reveal>Content Philosophy</div>
+  <div class="section-body" data-reveal>
+    <p>The best travel content doesn't look like travel content. It looks like life.</p>
+    <p>Not the highlight reel. Not the polished itinerary. The in-between.</p>
+    <p>It's the $2 chow mein on St. Laurent after a night out. It's the crew member who knows exactly which coffee spot is open before a 6am flight. It's the beach a couple honeymooned on three years ago and never posted.</p>
+    <p>We're not here to manufacture experiences. We're here to notice them. To show the part of travel people actually talk about after.</p>
+    <p>Because no one flies for the wing photo. They fly for what happens next.</p>
+    <p>Flair doesn't need to be the story. It needs to be the reason the story happens.</p>
+  </div>
+  <div class="callout-box" data-reveal>
+    <div class="callout-label">Guiding Principle</div>
+    <div class="callout-quote">The best travel content doesn't look like travel content. It looks like life.</div>
+  </div>
+</section>
+
+<!-- IMAGE BREAK -->
+<div class="image-break" data-reveal>
+  <img src="images/graduation.png" alt="A graduate walking across the stage at McGill — for the proud dad" class="crop-top">
+</div>
+
+<!-- 03 — THE FOUR PILLARS -->
+<section id="pillars">
+  <div class="section-label" data-reveal>03 &mdash; The Four Pillars</div>
+  <div class="section-title" data-reveal>The Four Pillars</div>
+  <p class="section-body" data-reveal>Four clear themes. Easy to create from consistently. Each one builds audience and trust simultaneously.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card" data-reveal>
+      <div class="pillar-num">1</div>
+      <div>
+        <div class="pillar-name">Flair Makes It Possible</div>
+        <p class="pillar-desc">Flying shouldn't be a luxury. But for many Canadians, it has been. This is where we show the people who make it possible, and the people it's made possible for. The routines, the pressure, and the pride behind every takeoff. From early mornings to fast turnarounds, this is what it actually takes to keep things moving, and keep flights on time. Because whether it's a reunion, a reset, or just getting where you need to go, your time matters.</p>
+        <div class="pillar-tags">
+          <span class="pillar-tag green">Affordability</span>
+          <span class="pillar-tag coral">Family stories</span>
+          <span class="pillar-tag sky">First-time flyers</span>
+        </div>
+        <button class="pillar-toggle" onclick="toggleThemes(this)">View Themes <span class="arrow">&#9660;</span></button>
+        <div class="pillar-themes">
+          <ul>
+            <li>DITL of a flight attendant</li>
+            <li>DITL of a pilot</li>
+            <li>DITL of ground crew</li>
+            <li>DITL of office staff</li>
+            <li>Staff on the mission and what affordable travel actually means</li>
+            <li>Behind the scenes of operations</li>
+            <li>What an on-time guarantee actually takes</li>
+            <li>Internal casting calls for staff milestones (first marathon, citizenship ceremony, work anniversaries)</li>
+            <li>Staff talking about their favourite route and why</li>
+            <li>Staff talking about a moment on the job that reminded them why they do it</li>
+            <li>Cultural and calendar moments tied to the brand (holiday travel, long weekends, back to school)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-card" data-reveal>
+      <div class="pillar-num">2</div>
+      <div>
+        <div class="pillar-name">Flair Vacations</div>
+        <p class="pillar-desc">This pillar focuses on converting intent into action by reducing the friction between planning and booking. It highlights Flair Vacations as a simple, bundled solution, bringing flights, accommodations, and travel planning into one place. Content in this pillar should show how easy it is to go from "we should" to "we booked." This is where offers, packages, and booking moments live. The role is not to push price, but to remove barriers and make travel feel immediate and achievable.</p>
+        <div class="pillar-tags">
+          <span class="pillar-tag gold">Destinations</span>
+          <span class="pillar-tag green">Culture</span>
+          <span class="pillar-tag coral">Mexico &amp; Caribbean</span>
+        </div>
+        <button class="pillar-toggle" onclick="toggleThemes(this)">View Themes <span class="arrow">&#9660;</span></button>
+        <div class="pillar-themes">
+          <ul>
+            <li>Crew insider guides to international destinations they fly to regularly</li>
+            <li>Street food and local eats at international destinations</li>
+            <li>Hidden beaches and spots the resort guests never find</li>
+            <li>Cultural moments unique to each destination: markets, festivals, traditions</li>
+            <li>First time in destination content with genuine reactions</li>
+            <li>Budget travel tips for Flair Vacations destinations from people who actually know them</li>
+            <li>What a Flair Vacations package actually includes, demystified</li>
+            <li>Comparing the resort experience to the local experience at the same destination</li>
+            <li>Packing and travel tips specific to international destinations</li>
+            <li>The moment you land and realize the trip was worth every penny</li>
+            <li>Seasonal destination content for international locations</li>
+            <li>Hotel and resort tours: what the room actually looks like, pool walkthrough, breakfast spread, the view from the balcony</li>
+            <li>Honest hotel reviews from crew or guests who've stayed there</li>
+            <li>Comparing room categories at the same resort</li>
+            <li>The amenities nobody tells you about until you arrive</li>
+            <li>What you actually get at an all-inclusive vs what you expect</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-card" data-reveal>
+      <div class="pillar-num">3</div>
+      <div>
+        <div class="pillar-name">The Destination</div>
+        <p class="pillar-desc">This pillar focuses on showcasing Canadian destinations through real, lived-in experiences. It highlights where Flair can take you across Canada, but through moments, not landmarks. The goal is to move beyond typical travel visuals and show what it actually feels like to be there. Content should capture local culture, everyday experiences, and the in-between moments people remember. From city nights to small discoveries, this pillar brings destinations to life in a way that feels personal and accessible.</p>
+        <div class="pillar-tags">
+          <span class="pillar-tag sky">Local guides</span>
+          <span class="pillar-tag gold">Hidden gems</span>
+          <span class="pillar-tag green">Street food</span>
+        </div>
+        <button class="pillar-toggle" onclick="toggleThemes(this)">View Themes <span class="arrow">&#9660;</span></button>
+        <div class="pillar-themes">
+          <ul>
+            <li>Best dive bars in every Canadian city Flair flies to</li>
+            <li>Best poutine in Montreal, a serious investigation</li>
+            <li>Going lobster fishing in Halifax</li>
+            <li>The best local eats in every Canadian destination, no tourist traps</li>
+            <li>Hidden neighbourhoods worth exploring on foot</li>
+            <li>Local guides talking about their own city</li>
+            <li>Seasonal content: what to do in each Canadian city by season</li>
+            <li>The cultural institutions worth knowing: markets, festivals, galleries</li>
+            <li>Vancouver through the eyes of someone who just landed for the first time</li>
+            <li>The best coffee shops to work from in every Flair city</li>
+            <li>What locals actually do on weekends in each city</li>
+            <li>The historic neighbourhoods with the best stories</li>
+            <li>Day trip ideas from every Canadian city Flair flies to</li>
+            <li>The version of each city that doesn't make it into the guidebook</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-card" data-reveal>
+      <div class="pillar-num">4</div>
+      <div>
+        <div class="pillar-name">The Reasons We Fly</div>
+        <p class="pillar-desc">This pillar focuses on the human reasons behind travel. It is customer-centric, highlighting the moments, motivations, and emotions that drive people to book a flight. From reunions to resets to everyday trips, this pillar captures why travel matters on a personal level. Content should feel intimate and relatable, showing real scenarios rather than staged moments. The goal is to reflect the audience back to themselves, making them feel seen in the experience.</p>
+        <div class="pillar-tags">
+          <span class="pillar-tag coral">Emotional</span>
+          <span class="pillar-tag sky">Reunions</span>
+          <span class="pillar-tag gold">Crew stories</span>
+        </div>
+        <button class="pillar-toggle" onclick="toggleThemes(this)">View Themes <span class="arrow">&#9660;</span></button>
+        <div class="pillar-themes">
+          <ul>
+            <li>Passenger reunions at the gate</li>
+            <li>First-time flyer stories from the passenger's perspective</li>
+            <li>Crew recounting the most meaningful passenger moment they've witnessed</li>
+            <li>Long-distance relationship visits</li>
+            <li>Flying home for weddings, funerals, family milestones</li>
+            <li>Grandparents meeting grandkids for the first time</li>
+            <li>The trip someone saved up for that finally happened</li>
+            <li>Staff as passengers: a flight attendant's parent flying to visit them, a pilot's family coming to see them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE BREAK -->
+<div class="image-break" data-reveal>
+  <img src="images/cool-aunt.png" alt="For the cool aunt">
+</div>
+
+<!-- 04 — BILINGUAL APPROACH -->
+<section id="bilingual">
+  <div class="section-label" data-reveal>04 &mdash; Bilingual Approach</div>
+  <div class="section-title" data-reveal>Bilingual Approach</div>
+  <div class="section-body" data-reveal>
+    <p>The bilingual edge isn't translation. It's knowing the culture. It's understanding the moments that actually resonate in Qu&eacute;bec. Not the landmarks, but the lived experiences. The things people recognize instantly because they've lived them. The $2 chow mein at 3am. The tam-tams on a Sunday. Picnics at Parc La Fontaine. This is what makes content feel like it was made here, not adapted for here.</p>
+  </div>
+
+  <div class="lang-section" data-reveal style="margin-top: 36px;">
+    <div class="lang-section-label">Fran&ccedil;ais</div>
+    <p class="lang-section-vignette">Un Bixi jusqu'au Mile End. Un arr&ecirc;t au dep avant qu'il ferme, une bouteille de vin pis une baguette. Les foules du Festival de Jazz sur Saint-Denis, les tam-tams un dimanche au Mont-Royal. Le chow mein &agrave; 2$ sur Saint-Laurent apr&egrave;s Osheaga, pis l'&eacute;ternel d&eacute;bat: Fairmount ou St-Viateur.</p>
+    <p class="lang-section-closer">Ce n'est pas traduit. C'est v&eacute;cu.</p>
+  </div>
+
+  <div class="inline-note" data-reveal style="margin-top: 36px;">
+    <strong>Cultural fluency:</strong> Having spent five years in Montreal, I bring that understanding to every piece of content. Not just the language, but the cultural fluency that makes content feel made for that audience rather than adapted for them after the fact.
+  </div>
+</section>
+
+<!-- IMAGE BREAK -->
+<div class="image-break" data-reveal>
+  <img src="images/dep-couple.png" alt="A couple sitting outside a charming dep — pour les moments qui commencent au dep">
+</div>
+
+<!-- 05 — HOW IT GETS MADE -->
+<section id="production">
+  <div class="section-label" data-reveal>05 &mdash; How It Gets Made</div>
+  <div class="section-title" data-reveal>How It Gets Made</div>
+  <div class="section-body" data-reveal>
+    <p>Great social content doesn't happen by accident. It happens because there's a system behind it. For Flair, that means building a content ecosystem that doesn't rely on filming unsuspecting strangers at the gate. It means creating the conditions for real stories to surface naturally and consistently.</p>
+  </div>
+
+  <div class="methods-grid">
+    <div class="method-card" data-reveal>
+      <span class="method-name">User Generated Content</span>
+      <p class="method-desc">Travellers are already posting about their Flair flights. A clear hashtag strategy, active community engagement, and a simple permission framework turns that organic content into a reliable content stream.</p>
+    </div>
+    <div class="method-card" data-reveal>
+      <span class="method-name">Opted-In Storytelling</span>
+      <p class="method-desc">Inaugural flights, activations, events, and partnerships are natural environments where people want to be part of the story. Moments where content capture is built into the experience.</p>
+    </div>
+    <div class="method-card" data-reveal>
+      <span class="method-name">Crew &amp; Staff Voices</span>
+      <p class="method-desc">A flight attendant who flies the Montreal route every week. A pilot who grew up in Kingston. These voices build trust and warmth in a way that no brand post can replicate.</p>
+    </div>
+    <div class="method-card" data-reveal>
+      <span class="method-name">Internal Casting Calls</span>
+      <p class="method-desc">An open invitation to staff and family to share moments worth putting on camera. A crew member running their first marathon. A pilot becoming a Canadian citizen. Real life moments the brand gets to be part of.</p>
+    </div>
+    <div class="method-card" data-reveal>
+      <span class="method-name">Destination Partnerships</span>
+      <p class="method-desc">Working with local voices and creators at destination cities who know their city the way I know Montreal. Authentic, specific, and culturally grounded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE BREAK -->
+<div class="image-break" data-reveal>
+  <img src="images/girls-trip.png" alt="Three friends laughing in front of a colorful blue building — for the girls trip group chat">
+</div>
+
+<!-- 06 — CREATING VIRAL MOMENTS -->
+<section id="workflow">
+  <div class="section-label" data-reveal>06 &mdash; Creating Viral Moments</div>
+  <div class="section-title" data-reveal>Creating Viral Moments</div>
+  <div class="section-body" data-reveal>
+    <p>The best viral content isn't random. It's engineered to feel random. These are moments designed to be captured, built into the flight experience, and impossible not to share.</p>
+  </div>
+
+  <div class="methods-grid">
+    <div class="viral-card" data-reveal>
+      <img src="images/lightsabre.png" alt="May the 4th" class="viral-card-img">
+      <div class="viral-card-body">
+        <div class="viral-card-name">May the 4th</div>
+        <p class="viral-card-desc">Flight attendants in Star Wars gear. Pilot makes the announcement in full Darth Vader voice. "This is your captain speaking. We will be cruising at an altitude of 35,000 feet. I find your lack of seatbelts disturbing." Passengers don't expect it. Someone films it. It spreads.</p>
+      </div>
+    </div>
+    <div class="viral-card" data-reveal>
+      <img src="images/baby-pilot.png" alt="Little Pilot" class="viral-card-img">
+      <div class="viral-card-body">
+        <div class="viral-card-name">Little Pilot's First Flight</div>
+        <p class="viral-card-desc">Coordinate with a family flying with a kid who's obsessed with planes. Captain invites them to the cockpit door before boarding. Kid gets plastic wings, a photo, and gets to make an announcement on the intercom. The parents are already filming.</p>
+      </div>
+    </div>
+    <div class="viral-card" data-reveal>
+      <img src="images/proposal.png" alt="Proposal" class="viral-card-img">
+      <div class="viral-card-body">
+        <div class="viral-card-name">Proposal at 30,000 Feet</div>
+        <p class="viral-card-desc">Flair helps coordinate it. The crew is in on it. Champagne appears. The whole cabin claps. You've already got someone ready to capture it properly.</p>
+      </div>
+    </div>
+    <div class="viral-card" data-reveal>
+      <img src="images/indigenous.png" alt="Indigenous Peoples Day" class="viral-card-img">
+      <div class="viral-card-body">
+        <div class="viral-card-name">National Indigenous Peoples Day</div>
+        <p class="viral-card-desc">An Indigenous flight crew working together on the same flight. Acknowledged on the PA. A moment of visibility that means something, not a logo swap.</p>
+      </div>
+    </div>
+    <div class="viral-card" data-reveal>
+      <img src="images/fifa.png" alt="FIFA 2026" class="viral-card-img">
+      <div class="viral-card-body">
+        <div class="viral-card-name">FIFA 2026 &mdash; The Flight to the Match</div>
+        <p class="viral-card-desc">A plane full of fans heading to a game. Crew in jerseys. Chants on the PA. The energy is already there, Flair just captures it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE BREAK -->
+<div class="image-break" data-reveal>
+  <img src="images/for-the-plot.png" alt="For the plot">
+</div>
+
+<!-- 07 — HOW I WORK -->
+<section id="how-i-work">
+  <div class="section-label" data-reveal>07 &mdash; How I Work</div>
+  <div class="section-title" data-reveal>How I Work</div>
+  <div class="section-body" data-reveal>
+    <p>I move fast in live environments and I edit natively across <span class="highlight">CapCut</span>, <span class="highlight">After Effects</span>, and <span class="highlight">Instagram</span>. Content should feel like it belongs on the platform it lives on.</p>
+    <p>Beyond capture and editing, I build systems. I've developed an <span class="highlight">Airtable-based content management framework</span> specifically designed to reduce friction in the approval process. Anyone who needs to review or sign off can do it easily, without the back and forth that slows most content teams down.</p>
+    <p>Before any system can run properly though, the foundation has to be right. That means starting with a strong <span class="highlight">content library</span>. B-roll, destination footage, staff interviews, flight attendant stories, crew moments. The kind of asset bank that means you're never starting from scratch.</p>
+    <p><span class="highlight">Batching</span> is a big part of how I work. Going deep on one location or one story at a time, capturing everything needed in one focused session, then building content from it across weeks. More efficient, more consistent, and better storytelling.</p>
+    <p>Build the library first, reduce the friction second, and the content takes care of itself.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="images/nora.jpeg" alt="Nora Nathoo" class="footer-avatar">
+  <p class="footer-credit">Prepared by Nora Nathoo</p>
+  <p class="footer-year">Flair Airlines &middot; Social Media Strategy &middot; 2026</p>
+</footer>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+  /* Reveal on scroll */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  setTimeout(() => {
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 50) {
+        el.classList.add('revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
+  }, 60);
+
+  /* Pillar accordion toggle */
+  window.toggleThemes = function(btn) {
+    const thisCard = btn.closest('.pillar-card');
+    const grid = thisCard.parentElement;
+    const allCards = Array.from(grid.querySelectorAll('.pillar-card'));
+    const thisIndex = allCards.indexOf(thisCard);
+    const themes = btn.nextElementSibling;
+    const isOpen = themes.classList.contains('open');
+
+    /* Find the sibling card in the same row (pairs: 0-1, 2-3) */
+    const isEven = thisIndex % 2 === 0;
+    const siblingIndex = isEven ? thisIndex + 1 : thisIndex - 1;
+    const siblingCard = allCards[siblingIndex];
+
+    if (isOpen) {
+      /* Close this card's themes */
+      themes.style.maxHeight = '0';
+      themes.classList.remove('open');
+      btn.classList.remove('open');
+      btn.firstChild.textContent = 'View Themes ';
+
+      /* Also close sibling's themes */
+      if (siblingCard) {
+        const sibThemes = siblingCard.querySelector('.pillar-themes');
+        const sibBtn = siblingCard.querySelector('.pillar-toggle');
+        if (sibThemes && sibThemes.classList.contains('open')) {
+          sibThemes.style.maxHeight = '0';
+          sibThemes.classList.remove('open');
+          if (sibBtn) { sibBtn.classList.remove('open'); sibBtn.firstChild.textContent = 'View Themes '; }
+        }
+      }
+    } else {
+      /* Open this card's themes */
+      themes.style.maxHeight = themes.scrollHeight + 'px';
+      themes.classList.add('open');
+      btn.classList.add('open');
+      btn.firstChild.textContent = 'Hide Themes ';
+
+      /* Also open sibling's themes */
+      if (siblingCard) {
+        const sibThemes = siblingCard.querySelector('.pillar-themes');
+        const sibBtn = siblingCard.querySelector('.pillar-toggle');
+        if (sibThemes && !sibThemes.classList.contains('open')) {
+          sibThemes.style.maxHeight = sibThemes.scrollHeight + 'px';
+          sibThemes.classList.add('open');
+          if (sibBtn) { sibBtn.classList.add('open'); sibBtn.firstChild.textContent = 'Hide Themes '; }
+        }
+      }
+    }
+  };
+
+  /* Scroll-to-top button */
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+</script>
+
+</body>
+</html>
